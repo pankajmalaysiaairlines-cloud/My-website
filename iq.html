@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="iq.css">
+  <meta charset="UTF-8">
+  <title>IQ & Math Games</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .box {
+      background: rgba(0,0,0,0.3);
+      padding: 25px;
+      border-radius: 16px;
+      max-width: 400px;
+      margin: auto;
+    }
+
+    button {
+      padding: 10px 18px;
+      margin: 8px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      background: gold;
+      color: black;
+      font-weight: bold;
+    }
+
+    input {
+      padding: 8px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: none;
+      width: 120px;
+      text-align: center;
+    }
+
+    #question {
+      font-size: 22px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 IQ & Math Games</h1>
+  <p>Play smart. Learn fast. Stop brainrot 🚫📱</p>
+
+  <div class="box">
+    <h3>Select Level</h3>
+    <button onclick="startGame(1)">Level 1 (Age 5–7)</button>
+    <button onclick="startGame(2)">Level 2 (Age 8–10)</button>
+    <button onclick="startGame(3)">Level 3 (Age 11–14)</button>
+    <button onclick="startGame(4)">Level 4 (Hard)</button>
+
+    <div id="gameArea" style="display:none;">
+      <div id="question"></div>
+      <input type="number" id="answer" placeholder="Answer">
+      <br><br>
+      <button onclick="checkAnswer()">Submit</button>
+      <p>Score: <span id="score">0</span></p>
+    </div>
+  </div>
+
+  <!-- VERY IMPORTANT -->
+  <script src="iq.js"></script>
+  <div class="iq-container">
+  <h1>IQ & Math Game</h1>
+  <p>Choose a level and sharpen your brain 🧠</p>
+
+  <div class="level-buttons">
+    <button onclick="startGame(1)">Level 1</button>
+    <button onclick="startGame(2)">Level 2</button>
+    <button onclick="startGame(3)">Level 3</button>
+    <button onclick="startGame(4)">Level 4</button>
+  </div>
+
+  <div id="mathGame">
+    <div id="question"></div>
+    <input type="number" id="answer" />
+    <button id="submitBtn" onclick="checkAnswer()">Submit</button>
+
+    <div class="score">
+      Gold Coins: <span id="score">0</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

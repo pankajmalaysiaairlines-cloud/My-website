@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FunZone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== LOGIN OVERLAY ===== -->
+  <div id="loginOverlay">
+    <div id="loginBox">
+      <h2>Welcome to FunZone!</h2>
+      <p>Read Privacy Policy & enter your age to continue</p>
+      <label>Email: <input type="email" id="loginEmail" required></label><br>
+      <label>Age: <input type="number" id="loginAge" min="5" required></label><br>
+      <label><input type="checkbox" id="loginPrivacy"> I agree to Privacy Policy</label><br>
+      <button id="loginBtn">Enter FunZone!</button>
+      <p id="errorLogin"></p>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>FunZone 🎨🎮</h1>
+    <p>Learning meets fun! Play games and discover cool facts!</p>
+  </header>
+
+  <!-- ===== TABS FOR CONTENT ===== -->
+  <div class="tabs">
+    <button class="tablink active" onclick="openTab(event, 'games')">Games 🎮</button>
+    <button class="tablink" onclick="openTab(event, 'facts')">Fun Facts 💡</button>
+    <button class="tablink" onclick="openStore()">Store 🛒</button>
+  </div>
+
+  <main>
+    <!-- ===== GAMES TAB ===== -->
+    <section id="games" class="tabcontent" style="display:block;"<button onclick="openIQ()">🧠 Math & IQ Game</button>>
+      <h2>Whack-a-Star ⭐</h2>
+      <p>Click the stars as they appear to earn gold coins!</p>
+      <div id="gameArea" class="game-area"></div>
+      <h3>Score: <span id="score">0</span></h3>
+
+      <hr>
+
+      <h2>Snake Game 🐍</h2>
+      <p>Use arrow keys to move the snake and eat food!</p>
+      <div id="snakeGame" class="snake-game"></div>
+      <button onclick="startSnakeGame()">Start Snake Game</button>
+    </section>
+
+    <!-- ===== FUN FACTS TAB ===== -->
+    <section id="facts" class="tabcontent">
+      <h2>Fun Facts 💡</h2>
+      <div id="factBox">
+        <p id="factText">Click the button to see a random fact!</p>
+        <button onclick="showRandomFact()">Show Random Fact</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>
+      <a href="cookies.html">Cookies</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="terms.html">Terms of Service</a>
+    </p>
+    <p>© 2026 FunZone • Made with creativity & fun by a 15-year-old!</p>
+  </footer>
+
+  <!-- ===== STORE OVERLAY (DYNAMIC) ===== -->
+  <!-- This will be created dynamically in JS -->
+
+  <!-- ===== SCRIPT ===== -->
+  <script src="script.js"></script>
+  <script>
+    // ===== TAB FUNCTION =====
+    function openTab(evt, tabName) {
+      const tabcontents = document.getElementsByClassName("tabcontent");
+      for(let i=0;i<tabcontents.length;i++){
+        tabcontents[i].style.display="none";
+      }
+
+      const tablinks = document.getElementsByClassName("tablink");
+      for(let i=0;i<tablinks.length;i++){
+        tablinks[i].classList.remove("active");
+      }
+
+      document.getElementById(tabName).style.display="block";
+      evt.currentTarget.classList.add("active");
+    }
+
+    // ===== RANDOM FACTS =====
+    const facts = [
+      "Honey never spoils 🍯",
+      "Octopuses have three hearts ❤️",
+      "Bananas are berries, but strawberries aren’t 🍌",
+      "Sharks existed before trees 🌳",
+      "Sloths can hold their breath longer than dolphins 🐢"
+
+    ];
+
+    function showRandomFact(){
+      const index = Math.floor(Math.random()*facts.length);
+      document.getElementById("factText").textContent = facts[index];
+    }
+  </script>
+  <script src="script.js"></script>
+<script src="game.js"></script>
+<script src="iq.js"></script>
+
+  <h3>IQ & Math Game 🧠</h3>
+
+<select id="levelSelect">
+  <option value="1">Level 1 (5–7)</option>
+  <option value="2">Level 2 (8–10)</option>
+  <option value="3">Level 3 (11–14)</option>
+  <option value="4">Level 4 (15–18)</option>
+</select>
+
+<p id="mathQuestion"></p>
+
+<input type="number" id="mathAnswer" placeholder="Your answer" />
+
+<button id="submitAnswer">Submit</button>
+
+<p id="mathFeedback"></p>
+
+<p>Score: <span id="mathScore">0</span></p>
+<section id="iqSection" class="tabcontent" style="display:none;">
+  <h2>🧠 IQ & Math Game</h2>
+
+  <iframe src="iq.html" class="iq-frame"></iframe>
+
+  <button onclick="closeIQ()">⬅ Back to FunZone</button>
+</section>
+<section id="iqSection" class="tabcontent" style="display:none;">
+  <h2>🧠 IQ & Math Game</h2>
+
+  <iframe src="iq.html" class="iq-frame"></iframe>
+
+  <button onclick="closeIQ()">⬅ Back to Games</button>
+</section>
+
+</body>
+</html>
+

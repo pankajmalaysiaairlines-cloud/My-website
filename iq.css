@@ -1,0 +1,407 @@
+/* =========================
+   IQ / MATH GAME STYLES
+   ========================= */
+
+/* Page background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Comic Neue", "Poppins", Arial, sans-serif;
+  background: linear-gradient(120deg, #6a11cb, #2575fc);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Main game card */
+.iq-container {
+  background: #ffffff;
+  width: 90%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  animation: popIn 0.6s ease;
+}
+
+/* Title */
+.iq-container h1 {
+  margin-bottom: 8px;
+  font-size: 26px;
+  color: #333;
+}
+
+/* Subtitle */
+.iq-container p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+/* Level buttons */
+.level-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.level-buttons button {
+  background: linear-gradient(135deg, #ffce00, #ff9800);
+  border: none;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #000;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.level-buttons button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+/* Game area */
+#mathGame {
+  display: none;
+  margin-top: 15px;
+  animation: slideUp 0.5s ease;
+}
+
+/* Question */
+#question {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+/* Answer input */
+#answer {
+  width: 100%;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: 2px solid #ddd;
+  text-align: center;
+  outline: none;
+}
+
+#answer:focus {
+  border-color: #2575fc;
+}
+
+/* Submit button */
+#submitBtn {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  font-size: 17px;
+  font-weight: bold;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  background: #4caf50;
+  color: #fff;
+  transition: background 0.2s, transform 0.2s;
+}
+
+#submitBtn:hover {
+  background: #43a047;
+  transform: scale(1.05);
+}
+
+/* Score */
+.score {
+  margin-top: 14px;
+  font-size: 16px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Button styles */
+button {
+  background: #764ba2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s, background 0.2s;
+}
+button:hover {
+  transform: scale(1.1);
+  background: #5e3ea1;
+}
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+button:disabled:hover {
+  transform: none;
+  background: #aaa;
+}
+/* Input styles */
+input[type="email"],
+input[type="number"] {
+  width: 80%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border:1px solid #ccc;
+  font-size: 1rem;
+}
+input[type="email"]:focus,
+input[type="number"]:focus {
+  border-color: #764ba2;
+  outline: none;
+}
+/* =========================
+   LOGIN OVERLAY STYLES
+   ========================= */
+/* Login Overlay */
+#loginOverlay {
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease;
+}
+#loginBox {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+#loginBox input[type="email"],
+#loginBox input[type="number"] {
+  width: 80%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border:1px solid #ccc;
+  font-size: 1rem;
+}
+#loginBox button {
+  background: #764ba2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+}
+#loginBox button:hover {
+  transform: scale(1.1);
+  background:#5e3ea1;
+}
+#errorLogin {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Button styles */
+button {
+  background: #764ba2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.2s, background 0.2s;
+}
+button:hover {
+  transform: scale(1.1);
+  background: #5e3ea1;
+}
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+button:disabled:hover {
+  transform: none;
+  background: #aaa;
+}
+/* Input styles */
+input[type="email"],
+input[type="number"] {
+  width: 80%;
+  padding: 8px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border:1px solid #ccc;
+  font-size: 1rem;
+}
+/* =========================
+   INTERACTIVE GAME EFFECTS
+   ========================= */
+
+/* Floating effect for the whole card */
+.iq-container {
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* Question pulse */
+#question {
+  animation: pulseQuestion 1.5s infinite;
+}
+
+@keyframes pulseQuestion {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Correct answer glow */
+.correct {
+  animation: correctFlash 0.6s;
+  background-color: #c8f7c5 !important;
+}
+
+@keyframes correctFlash {
+  0% { box-shadow: 0 0 0 rgba(0,255,0,0); }
+  50% { box-shadow: 0 0 25px rgba(0,255,0,0.7); }
+  100% { box-shadow: 0 0 0 rgba(0,255,0,0); }
+}
+
+/* Wrong answer shake */
+.wrong {
+  animation: shake 0.4s;
+  background-color: #ffd6d6 !important;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* Level buttons hover glow */
+.level-buttons button:hover {
+  animation: glow 0.8s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(255,152,0,0.5); }
+  to { box-shadow: 0 0 20px rgba(255,152,0,0.9); }
+}
+
+/* =========================
+   LEVEL 4 – HARD MODE
+   ========================= */
+
+/* Add this class via JS when level 4 starts */
+.hard-mode {
+  background: linear-gradient(135deg, #1a1a1a, #3a0f6b);
+  color: #fff;
+  animation: hardPulse 2s infinite;
+}
+
+@keyframes hardPulse {
+  0% { box-shadow: 0 0 15px rgba(255,0,0,0.3); }
+  50% { box-shadow: 0 0 35px rgba(255,0,0,0.8); }
+  100% { box-shadow: 0 0 15px rgba(255,0,0,0.3); }
+}
+
+/* Hard mode question */
+.hard-mode #question {
+  color: #ff5252;
+  text-shadow: 0 0 8px rgba(255,82,82,0.8);
+}
+
+/* Hard mode input */
+.hard-mode #answer {
+  border-color: #ff5252;
+  background: #111;
+  color: #fff;
+}
+
+/* Hard mode submit */
+.hard-mode #submitBtn {
+  background: linear-gradient(135deg, #ff1744, #d50000);
+}
+
+.hard-mode #submitBtn:hover {
+  transform: scale(1.1);
+}
+/* Repeated keyframes (to ensure no missing animations) */
+@keyframes slideUpFade {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
